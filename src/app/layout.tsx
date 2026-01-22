@@ -19,13 +19,18 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="antialiased relative min-h-screen bg-gradient-to-br from-white to-brand-light dark:from-brand-dark dark:to-gray-900">
-        {/* Global Blurred Background Glows */}
+      <body className="antialiased relative min-h-screen bg-brand-light dark:bg-brand-dark">
+        {/* Organic Background - Soft, breathing gradients */}
         <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
-          <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-brand-primary/20 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2"></div>
-          <div className="absolute bottom-0 left-0 w-[800px] h-[800px] bg-brand-secondary/20 rounded-full blur-[120px] translate-y-1/2 -translate-x-1/2"></div>
-          <div className="absolute top-1/2 left-1/2 w-[600px] h-[600px] bg-brand-primary/15 rounded-full blur-[100px] -translate-x-1/2 -translate-y-1/2"></div>
+          {/* Warm earthy glow - top right */}
+          <div className="absolute -top-40 -right-40 w-[600px] h-[600px] bg-brand-accent/20 rounded-full blur-[150px] animate-breathe"></div>
+          {/* Sage green glow - bottom left */}
+          <div className="absolute -bottom-40 -left-40 w-[700px] h-[700px] bg-brand-secondary/25 rounded-full blur-[160px] animate-breathe-slow"></div>
+          {/* Subtle center warmth */}
+          <div className="absolute top-1/3 left-1/2 w-[500px] h-[500px] bg-earth-sand/30 rounded-full blur-[140px] -translate-x-1/2 animate-breathe-delayed"></div>
         </div>
+        {/* Subtle grain texture overlay */}
+        <div className="grain-overlay"></div>
         <div className="relative z-10">{children}</div>
       </body>
     </html>
