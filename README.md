@@ -1,33 +1,20 @@
 # Luxyana Website
 
-The official marketing website for Luxyana Studios - a quality-first indie app development company building 6 apps in Year 1.
+The official website for **Luxyana Studios** — a quality-first indie app studio building 6 apps in Year 1.
 
-## Overview
-
-This is a Next.js 14 website built with TypeScript, Tailwind CSS, and React 18. It serves as the marketing hub for Luxyana, showcasing our apps, sharing our journey, and building our community.
+**Live:** [luxyana.io](https://luxyana.io)
 
 ## Tech Stack
 
-- **Framework:** Next.js 14 with App Router
+- **Framework:** Next.js 14 (App Router)
 - **Language:** TypeScript
-- **Styling:** Tailwind CSS
-- **Runtime:** Node.js
-- **Deployment:** Ready for Vercel or GitHub Pages
+- **Styling:** Tailwind CSS 3
+- **Animations:** Framer Motion
+- **Deployment:** Vercel
 
 ## Getting Started
 
-### Prerequisites
-
-- Node.js 18+
-- npm or yarn
-
-### Installation
-
 ```bash
-# Clone the repository
-git clone git@github.com:luxyana-studios/luxyana-website.git
-cd luxyana-website
-
 # Install dependencies
 npm install
 
@@ -35,7 +22,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to see the site.
 
 ## Project Structure
 
@@ -43,103 +30,55 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 src/
 ├── app/
 │   ├── layout.tsx          # Root layout with metadata
-│   ├── page.tsx            # Homepage
-│   ├── globals.css         # Global Tailwind styles
-│   ├── about/
-│   │   └── page.tsx        # About page - our story and team
-│   ├── apps/
-│   │   └── page.tsx        # Apps showcase - 6 planned apps
-│   ├── blog/
-│   │   └── page.tsx        # Blog - updates and learnings
-│   ├── contact/
-│   │   └── page.tsx        # Contact and social links
-│   ├── privacy/
-│   │   └── page.tsx        # Privacy policy
-│   └── terms/
-│       └── page.tsx        # Terms of service
-├── next.config.js          # Next.js configuration
-├── tailwind.config.ts      # Tailwind theme with brand colors
-├── tsconfig.json           # TypeScript configuration
-└── postcss.config.js       # PostCSS configuration
+│   ├── page.tsx            # Homepage (single-page with scroll nav)
+│   ├── globals.css         # Global styles & animations
+│   ├── about/page.tsx      # About — story and team
+│   ├── apps/page.tsx       # Apps showcase
+│   ├── blog/page.tsx       # Blog
+│   ├── contact/page.tsx    # Contact & social links
+│   ├── privacy/page.tsx    # Privacy policy
+│   └── terms/page.tsx      # Terms of service
+└── components/
+    └── MobileMenu.tsx      # Mobile navigation for sub-pages
 ```
-
-## Pages
-
-- **Homepage** (`/`) - Hero section, features, apps preview, email signup
-- **About** (`/about`) - Company story, team, and values
-- **Apps** (`/apps`) - Showcase of 6 planned apps with launch timeline
-- **Blog** (`/blog`) - Articles about our journey and learnings
-- **Contact** (`/contact`) - Newsletter signup, social links, contact info
-- **Privacy** (`/privacy`) - Privacy policy
-- **Terms** (`/terms`) - Terms of service
 
 ## Brand Colors
 
-- **Primary:** `#0066ff` (Electric Blue)
-- **Secondary:** `#00d9ff` (Cyan)
-- **Dark:** `#0a0e27` (Dark Navy)
-- **Light:** `#f0f4ff` (Light Blue)
+| Token | Hex | Description |
+|-------|-----|-------------|
+| `brand-primary` | `#8B7355` | Warm taupe/brown |
+| `brand-secondary` | `#A7C4A0` | Soft sage green |
+| `brand-accent` | `#D4A574` | Warm terracotta/clay |
+| `brand-dark` | `#2D2A26` | Deep warm charcoal |
+| `brand-light` | `#FAF7F2` | Warm cream/parchment |
 
-## Available Scripts
+## Scripts
 
 ```bash
-# Development server
-npm run dev
-
-# Production build
-npm run build
-
-# Start production server
-npm run start
-
-# Run linter
-npm run lint
-```
-
-## Features
-
-- ✨ Responsive design (mobile-first)
-- 🌙 Dark mode support
-- ⚡ Fast page loads with Next.js optimization
-- 🎨 Beautiful gradients and animations
-- 📧 Email subscription forms
-- 🔗 Social media integration
-- 🎯 SEO optimized
-
-## Environment Variables
-
-Create a `.env.local` file for environment variables (if needed):
-
-```
-NEXT_PUBLIC_SITE_URL=https://luxyana.com
+npm run dev       # Development server
+npm run build     # Production build
+npm run start     # Start production server
+npm run lint      # Run linter
 ```
 
 ## Deployment
 
-### Vercel (Recommended)
+Deployed on Vercel. Push to `main` or run:
 
 ```bash
-vercel deploy
+vercel --prod
 ```
 
-### GitHub Pages
+## Related
 
-Configure in `next.config.js` and push to GitHub.
-
-## Related Repositories
-
-- [Business Plan](https://github.com/luxyana-studios/luxyana-business-plan) - Our Year 1 strategy and goals
-
-## Contributing
-
-This is a private project for Luxyana Studios. For internal contributions, please follow our code style guidelines.
-
-## License
-
-All rights reserved © 2024 Luxyana Studios
+- [Business Plan](https://github.com/luxyana-studios/luxyana-business-plan)
 
 ## Contact
 
 - **Email:** hello@luxyana.com
-- **Twitter:** [@luxyana_studios](https://twitter.com)
+- **Twitter:** [@luxyana](https://twitter.com/luxyana)
 - **GitHub:** [@luxyana-studios](https://github.com/luxyana-studios)
+
+---
+
+All rights reserved &copy; 2026 Luxyana Studios
