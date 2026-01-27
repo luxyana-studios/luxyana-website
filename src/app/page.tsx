@@ -111,6 +111,7 @@ const values = [
 export default function Home() {
   const heroRef = useRef(null);
   const [isMobile, setIsMobile] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const mql = window.matchMedia('(max-width: 767px)');
@@ -168,8 +169,49 @@ export default function Home() {
               </button>
             ))}
           </div>
+
+          {/* Mobile hamburger */}
+          <button
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="md:hidden flex flex-col gap-1.5 w-8 h-8 justify-center items-center"
+            aria-label="Toggle menu"
+          >
+            <span className={`w-5 h-0.5 bg-brand-primary dark:bg-brand-muted transition-all duration-300 ${menuOpen ? 'rotate-45 translate-y-2' : ''}`} />
+            <span className={`w-5 h-0.5 bg-brand-primary dark:bg-brand-muted transition-all duration-300 ${menuOpen ? 'opacity-0' : ''}`} />
+            <span className={`w-5 h-0.5 bg-brand-primary dark:bg-brand-muted transition-all duration-300 ${menuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
+          </button>
         </div>
       </nav>
+
+      {/* Mobile menu overlay */}
+      {menuOpen && (
+        <div
+          className="fixed inset-0 bg-brand-dark/30 z-40 md:hidden"
+          onClick={() => setMenuOpen(false)}
+        />
+      )}
+
+      {/* Mobile menu */}
+      <div
+        className={`fixed top-[73px] left-0 right-0 bg-brand-light/95 dark:bg-brand-dark/95 backdrop-blur-md z-50 md:hidden transition-all duration-300 ease-in-out border-b border-earth-sand/40 dark:border-brand-muted/10 ${
+          menuOpen ? 'opacity-100 visible h-screen' : 'opacity-0 invisible h-0'
+        }`}
+      >
+        <div className="flex flex-col gap-8 px-6 py-12">
+          {['About', 'Apps', 'Blog', 'Contact'].map((item) => (
+            <button
+              key={item}
+              onClick={() => {
+                setMenuOpen(false);
+                scrollToSection(item.toLowerCase());
+              }}
+              className="text-left text-brand-dark dark:text-brand-light hover:text-brand-primary dark:hover:text-brand-secondary transition-colors duration-300 font-display text-2xl"
+            >
+              {item}
+            </button>
+          ))}
+        </div>
+      </div>
 
       {/* ═══════════════════════════════════════════════════════════════════════════
           HERO SECTION - Asymmetric Editorial Layout
