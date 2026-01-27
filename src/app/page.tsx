@@ -380,7 +380,7 @@ export default function Home() {
                   <p className="text-sm text-brand-secondary tracking-[0.15em] uppercase mb-6">How It Started</p>
                   <div className="space-y-5 text-earth-stone dark:text-brand-muted leading-relaxed text-lg">
                     <p>
-                      <span className="text-brand-dark dark:text-brand-light font-medium">David and James</span> are experienced React Native developers who decided now is the right moment to build their own products.
+                      <span className="text-brand-dark dark:text-brand-light font-medium">David and Alvaro</span> are experienced React Native developers who decided now is the right moment to build their own products.
                     </p>
                     <p>
                       After 3 years of professional development, we realized that the best way to create products we truly believe in is to own them ourselves.
@@ -421,7 +421,7 @@ export default function Home() {
                 </div>
               </motion.div>
 
-              {/* James */}
+              {/* Alvaro */}
               <motion.div
                 className="card-organic"
                 variants={slideInRight}
@@ -432,7 +432,7 @@ export default function Home() {
                     <span className="text-2xl font-display text-earth-clay">J</span>
                   </div>
                   <div>
-                    <h3 className="text-xl font-display text-brand-dark dark:text-brand-light mb-1">James</h3>
+                    <h3 className="text-xl font-display text-brand-dark dark:text-brand-light mb-1">Alvaro</h3>
                     <p className="text-sm text-brand-primary dark:text-brand-secondary mb-3">Co-founder & Developer</p>
                     <p className="text-sm text-earth-stone dark:text-brand-muted leading-relaxed">
                       3 years React Native. Full-stack: Frontend, Backend, DevOps. Product thinker.

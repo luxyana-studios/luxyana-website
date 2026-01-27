@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: 'Luxyana - Quality Indie Apps',
   description:
     'Building lovable, ethical, quality-first indie apps for learning and entertainment.',
-  authors: [{ name: 'David & James' }],
+  authors: [{ name: 'David & Alvaro' }],
   metadataBase: new URL('https://luxyana.com'),
   icons: {
     icon: '/favicon.svg',
