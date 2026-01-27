@@ -200,3 +200,42 @@
   .stagger-5 { animation-delay: 0.5s; }
   .stagger-6 { animation-delay: 0.6s; }
 }
+
+/* ─── Mobile performance optimizations ─── */
+@media (max-width: 767px) {
+  .animate-breathe,
+  .animate-breathe-slow,
+  .animate-breathe-delayed {
+    animation: none !important;
+  }
+
+  .animate-float,
+  .animate-float-reverse {
+    animation: none !important;
+  }
+
+  .grain-overlay {
+    display: none !important;
+  }
+
+  .card-organic {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* ─── Respect reduced motion preference ─── */
+@media (prefers-reduced-motion: reduce) {
+  .animate-breathe,
+  .animate-breathe-slow,
+  .animate-breathe-delayed,
+  .animate-float,
+  .animate-float-reverse,
+  .animate-shimmer {
+    animation: none !important;
+  }
+
+  .grain-overlay {
+    display: none !important;
+  }
+}

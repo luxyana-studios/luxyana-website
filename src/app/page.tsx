@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { useRef } from 'react';
+import { useRef, useState, useEffect } from 'react';
 
 // Animation variants
 const fadeUp = {
@@ -110,6 +110,16 @@ const values = [
 
 export default function Home() {
   const heroRef = useRef(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mql = window.matchMedia('(max-width: 767px)');
+    setIsMobile(mql.matches);
+    const handler = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    mql.addEventListener('change', handler);
+    return () => mql.removeEventListener('change', handler);
+  }, []);
+
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ["start start", "end start"]
@@ -123,14 +133,14 @@ export default function Home() {
       {/* Grain Overlay */}
       <div className="grain-overlay" />
 
-      {/* Background Decorations */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden">
+      {/* Background Decorations - desktop only (mobile uses layout.tsx gradient) */}
+      <div className="hidden md:block fixed inset-0 pointer-events-none overflow-hidden">
         <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-brand-secondary/[0.07] rounded-full blur-[120px] animate-breathe-slow" />
         <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-brand-accent/[0.05] rounded-full blur-[100px] animate-breathe-delayed" />
       </div>
 
       {/* Navigation */}
-      <nav className="fixed top-0 w-full bg-brand-light/60 dark:bg-brand-dark/60 backdrop-blur-xl z-50 border-b border-earth-sand/20 dark:border-brand-muted/5">
+      <nav className="fixed top-0 w-full bg-brand-light/80 dark:bg-brand-dark/80 md:bg-brand-light/60 md:dark:bg-brand-dark/60 backdrop-blur-md md:backdrop-blur-xl z-50 border-b border-earth-sand/20 dark:border-brand-muted/5">
         <div className="max-w-6xl mx-auto px-6 lg:px-8 py-4 flex justify-between items-center">
           <button
             onClick={() => scrollToSection('hero')}
@@ -167,7 +177,7 @@ export default function Home() {
       <section id="hero" ref={heroRef} className="relative min-h-screen flex items-center pt-24 pb-16 px-6 lg:px-8">
         <motion.div
           className="max-w-6xl mx-auto w-full relative z-10"
-          style={{ opacity: heroOpacity, y: heroY }}
+          style={isMobile ? undefined : { opacity: heroOpacity, y: heroY }}
         >
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left column - Main content */}
@@ -236,7 +246,7 @@ export default function Home() {
 
                     {/* Stats cards */}
                     <motion.div
-                      className="absolute bottom-[20%] left-0 p-5 rounded-2xl bg-brand-light/90 dark:bg-brand-dark/90 backdrop-blur-sm border border-earth-sand/40 dark:border-brand-muted/10 shadow-xl"
+                      className="absolute bottom-[20%] left-0 p-5 rounded-2xl bg-brand-light/95 dark:bg-brand-dark/95 md:bg-brand-light/90 md:dark:bg-brand-dark/90 md:backdrop-blur-sm border border-earth-sand/40 dark:border-brand-muted/10 shadow-xl"
                       initial={{ opacity: 0, x: -20 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: 0.8, duration: 0.6 }}
@@ -246,7 +256,7 @@ export default function Home() {
                     </motion.div>
 
                     <motion.div
-                      className="absolute top-[15%] right-0 p-5 rounded-2xl bg-brand-light/90 dark:bg-brand-dark/90 backdrop-blur-sm border border-earth-sand/40 dark:border-brand-muted/10 shadow-xl"
+                      className="absolute top-[15%] right-0 p-5 rounded-2xl bg-brand-light/95 dark:bg-brand-dark/95 md:bg-brand-light/90 md:dark:bg-brand-dark/90 md:backdrop-blur-sm border border-earth-sand/40 dark:border-brand-muted/10 shadow-xl"
                       initial={{ opacity: 0, x: 20 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: 1, duration: 0.6 }}

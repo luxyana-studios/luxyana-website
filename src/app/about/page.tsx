@@ -60,12 +60,15 @@ export default function About() {
       {/* Hero */}
       <section className="pt-40 pb-16 px-6">
         <div className="max-w-3xl mx-auto text-center">
-          <p className="text-brand-secondary text-sm tracking-[0.2em] uppercase mb-6">Our Story</p>
+          <p className="text-brand-secondary text-sm tracking-[0.2em] uppercase mb-6">
+            Our Story
+          </p>
           <h1 className="text-5xl md:text-6xl font-display mb-6 text-brand-dark dark:text-brand-light leading-[1.1]">
             About Luxyana
           </h1>
           <p className="text-lg text-earth-stone dark:text-brand-muted leading-relaxed max-w-2xl mx-auto">
-            Two developers on a mission to create meaningful, ethical software that genuinely helps people.
+            Two developers on a mission to create meaningful, ethical software
+            that genuinely helps people.
           </p>
         </div>
       </section>
@@ -79,13 +82,18 @@ export default function About() {
             </h2>
             <div className="space-y-4 text-earth-stone dark:text-brand-muted leading-relaxed">
               <p>
-                David and James are experienced React Native developers who decided now is the right moment to build their own products.
+                David and Alvaro are experienced React Native developers who
+                decided now is the right moment to build their own products.
               </p>
               <p>
-                After 3 years of professional development, we realized that the best way to create products we truly believe in is to own them ourselves.
+                After 3 years of professional development, we realized that the
+                best way to create products we truly believe in is to own them
+                ourselves.
               </p>
               <p>
-                Luxyana was born from a passion for quality, ethics in technology, and creating apps that genuinely solve real problems.
+                Luxyana was born from a passion for quality, ethics in
+                technology, and creating apps that genuinely solve real
+                problems.
               </p>
             </div>
           </div>
@@ -96,7 +104,8 @@ export default function About() {
               Our Mission
             </h2>
             <p className="text-xl font-display text-brand-primary dark:text-brand-secondary leading-relaxed">
-              Build lovable, ethical, quality-first indie apps that make a real difference in people&apos;s lives.
+              Build lovable, ethical, quality-first indie apps that make a real
+              difference in people&apos;s lives.
             </p>
           </div>
 
@@ -108,8 +117,18 @@ export default function About() {
             <div className="grid md:grid-cols-2 gap-6">
               <div className="card-organic text-center">
                 <div className="w-16 h-16 rounded-full bg-brand-secondary/20 flex items-center justify-center mx-auto mb-4">
-                  <svg className="w-8 h-8 text-earth-moss" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                  <svg
+                    className="w-8 h-8 text-earth-moss"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={1.5}
+                      d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                    />
                   </svg>
                 </div>
                 <h3 className="text-2xl font-display mb-2 text-brand-dark dark:text-brand-light">
@@ -119,23 +138,35 @@ export default function About() {
                   Co-founder, Developer
                 </p>
                 <p className="text-sm text-earth-stone dark:text-brand-muted leading-relaxed">
-                  3 years React Native. Full-stack: Frontend, Backend, DevOps. Architecture enthusiast.
+                  3 years React Native. Full-stack: Frontend, Backend, DevOps.
+                  Architecture enthusiast.
                 </p>
               </div>
               <div className="card-organic text-center">
                 <div className="w-16 h-16 rounded-full bg-brand-secondary/20 flex items-center justify-center mx-auto mb-4">
-                  <svg className="w-8 h-8 text-earth-moss" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                  <svg
+                    className="w-8 h-8 text-earth-moss"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={1.5}
+                      d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                    />
                   </svg>
                 </div>
                 <h3 className="text-2xl font-display mb-2 text-brand-dark dark:text-brand-light">
-                  James
+                  Alvaro
                 </h3>
                 <p className="text-brand-primary dark:text-brand-secondary text-sm mb-3">
                   Co-founder, Developer
                 </p>
                 <p className="text-sm text-earth-stone dark:text-brand-muted leading-relaxed">
-                  3 years React Native. Full-stack: Frontend, Backend, DevOps. Product thinker.
+                  3 years React Native. Full-stack: Frontend, Backend, DevOps.
+                  Product thinker.
                 </p>
               </div>
             </div>
