@@ -47,12 +47,17 @@ const scrollToSection = (id: string) => {
 
 // Apps data with refined structure
 const apps = [
-  { name: 'App 1', category: 'Learning', description: 'Learning & entertainment', month: 3, featured: true },
   { name: 'App 2', category: 'Learning', description: 'Continuing our learning mission', month: 4, featured: false },
   { name: 'App 3', category: 'Productivity', description: 'Expanding into productivity', month: 5, featured: false },
   { name: 'App 4', category: 'Entertainment', description: 'Deeper entertainment experience', month: 7, featured: true },
   { name: 'App 5', category: 'Learning', description: 'Advanced learning platform', month: 10, featured: false },
   { name: 'App 6', category: 'Community', description: 'Community & social features', month: 12, featured: true },
+];
+
+const pandaQuotes = [
+  { text: 'In the stillness between bamboo stalks, find the space where wisdom grows.' },
+  { text: 'The forest does not hurry, yet everything is accomplished in its season.' },
+  { text: 'Climb slowly. The view from the top matters less than what you notice on the way.' },
 ];
 
 // Blog posts data
@@ -112,6 +117,8 @@ export default function Home() {
   const heroRef = useRef(null);
   const [isMobile, setIsMobile] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [quoteIndex, setQuoteIndex] = useState(0);
+  const [quoteFading, setQuoteFading] = useState(false);
 
   useEffect(() => {
     const mql = window.matchMedia('(max-width: 767px)');
@@ -119,6 +126,17 @@ export default function Home() {
     const handler = (e: MediaQueryListEvent) => setIsMobile(e.matches);
     mql.addEventListener('change', handler);
     return () => mql.removeEventListener('change', handler);
+  }, []);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setQuoteFading(true);
+      setTimeout(() => {
+        setQuoteIndex((i) => (i + 1) % pandaQuotes.length);
+        setQuoteFading(false);
+      }, 500);
+    }, 4500);
+    return () => clearInterval(interval);
   }, []);
 
   const { scrollYProgress } = useScroll({
@@ -429,7 +447,7 @@ export default function Home() {
               >
                 <div className="flex items-start gap-5">
                   <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-brand-accent/30 to-brand-accent/10 flex items-center justify-center flex-shrink-0">
-                    <span className="text-2xl font-display text-earth-clay">J</span>
+                    <span className="text-2xl font-display text-earth-clay">A</span>
                   </div>
                   <div>
                     <h3 className="text-xl font-display text-brand-dark dark:text-brand-light mb-1">Alvaro</h3>
@@ -525,7 +543,139 @@ export default function Home() {
             </motion.div>
           </motion.div>
 
-          {/* Bento Grid */}
+          {/* ── Panda Quotes — Featured App ── */}
+          <motion.div
+            className="mb-5"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-50px" }}
+            variants={fadeUp}
+            transition={{ duration: 0.6 }}
+          >
+            <div className="relative overflow-hidden rounded-[2.5rem] border border-earth-sand/50 dark:border-brand-muted/10 bg-gradient-to-br from-brand-light via-earth-sand/40 to-earth-sand/70 dark:from-brand-dark dark:via-brand-dark dark:to-brand-dark/80">
+              {/* Ambient glow */}
+              <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full opacity-20 animate-breathe-slow pointer-events-none bg-brand-accent blur-3xl" />
+              <div className="absolute -bottom-12 -left-12 w-56 h-56 rounded-full opacity-15 animate-breathe-delayed pointer-events-none bg-brand-secondary blur-3xl" />
+
+              {/* Bamboo decoration */}
+              <svg className="absolute top-0 right-0 w-40 h-full opacity-[0.03] pointer-events-none" viewBox="0 0 200 400" fill="none" preserveAspectRatio="xMaxYMid slice">
+                <line x1="40" y1="0" x2="40" y2="400" stroke="#8B7355" strokeWidth="12" />
+                <line x1="41" y1="60" x2="95" y2="60" stroke="#8B7355" strokeWidth="8" />
+                <line x1="41" y1="180" x2="95" y2="180" stroke="#8B7355" strokeWidth="8" />
+                <line x1="41" y1="300" x2="95" y2="300" stroke="#8B7355" strokeWidth="8" />
+                <line x1="120" y1="0" x2="120" y2="400" stroke="#8B7355" strokeWidth="10" />
+                <line x1="121" y1="110" x2="170" y2="110" stroke="#8B7355" strokeWidth="6" />
+                <line x1="121" y1="240" x2="170" y2="240" stroke="#8B7355" strokeWidth="6" />
+              </svg>
+
+              <div className="relative grid md:grid-cols-[1fr_auto]">
+                {/* Left: info */}
+                <div className="p-8 md:p-12 flex flex-col justify-center">
+                  {/* Live badge */}
+                  <div className="inline-flex items-center gap-2 mb-6 self-start">
+                    <span className="relative flex h-2 w-2">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
+                    </span>
+                    <span className="text-xs tracking-[0.18em] uppercase font-medium text-earth-moss dark:text-brand-secondary">
+                      Available on iOS &amp; Android
+                    </span>
+                  </div>
+
+                  {/* Icon + name */}
+                  <div className="flex items-center gap-4 mb-5">
+                    <div className="w-16 h-16 rounded-[16px] overflow-hidden ring-2 ring-brand-secondary/40 shadow-lg flex-shrink-0">
+                      <Image src="/panda.jpeg" alt="Panda Quotes" width={64} height={64} className="w-full h-full object-cover" />
+                    </div>
+                    <div>
+                      <h3 className="text-3xl font-display text-brand-dark dark:text-brand-light leading-none">Panda Quotes</h3>
+                      <p className="text-sm text-brand-secondary mt-1 tracking-wide">Mindfulness &middot; Daily Wisdom</p>
+                    </div>
+                  </div>
+
+                  <p className="text-[15px] text-earth-stone dark:text-brand-muted leading-relaxed mb-6 max-w-md">
+                    Wisdom packed, panda-themed quotes delivered daily to your phone. Pause, breathe, and carry a thought with you.
+                  </p>
+
+                  {/* Rotating quote */}
+                  <div className="relative mb-6 rounded-2xl overflow-hidden border border-earth-sand/60 dark:border-brand-muted/10 bg-white/60 dark:bg-brand-dark/50 backdrop-blur-sm p-5">
+                    <div
+                      className="transition-all duration-500 ease-in-out"
+                      style={{ opacity: quoteFading ? 0 : 1, transform: quoteFading ? 'translateY(6px)' : 'translateY(0)' }}
+                    >
+                      <p className="text-sm leading-relaxed text-brand-dark dark:text-brand-light font-display italic">
+                        &ldquo;{pandaQuotes[quoteIndex].text}&rdquo;
+                      </p>
+                      <p className="text-xs text-earth-stone dark:text-brand-muted mt-2">— Red Panda Philosopher</p>
+                    </div>
+                    <div className="flex gap-1.5 mt-4">
+                      {pandaQuotes.map((_, i) => (
+                        <div
+                          key={i}
+                          className={`rounded-full h-1.5 transition-all duration-500 ${i === quoteIndex ? 'bg-brand-secondary' : 'bg-earth-sand'}`}
+                          style={{ width: i === quoteIndex ? '20px' : '6px' }}
+                        />
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Store buttons */}
+                  <div className="flex flex-wrap gap-3">
+                    <a href="https://apps.apple.com" target="_blank" rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-medium bg-brand-dark dark:bg-brand-light text-brand-light dark:text-brand-dark transition-all duration-300 hover:opacity-80 hover:-translate-y-0.5">
+                      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
+                      </svg>
+                      App Store
+                    </a>
+                    <a href="https://play.google.com" target="_blank" rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-medium border-2 border-brand-primary/30 hover:border-brand-primary text-brand-primary transition-all duration-300 hover:-translate-y-0.5">
+                      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M3.18 23.76c.28.15.59.21.91.17l12.44-7.19-2.78-2.78L3.18 23.76zM20.77 9.29c-.45-.39-9.88-5.71-10.39-6-.51-.29-1.05-.31-1.53-.04L2.03 7.4l8.56 8.56 10.18-5.88c.4-.23.64-.61.64-1.04 0-.43-.24-.52-.64-.75zM2.02 8.54C1.55 8.82 1.25 9.32 1.25 9.88v14.24c0 .56.3 1.06.77 1.34l.09.05 7.97-7.97V8.49L2.02 8.54zM21.48 14.07l-2.73 1.58-2.98-2.98 2.98-2.98 2.74 1.58c.78.45.78 1.35-.01 1.8z" />
+                      </svg>
+                      Google Play
+                    </a>
+                  </div>
+                </div>
+
+                {/* Right: Phone mockup */}
+                <div className="relative hidden md:flex items-center justify-center pr-12 py-12">
+                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                    <div className="w-40 h-64 rounded-full opacity-30 bg-brand-accent blur-3xl" />
+                  </div>
+                  <div className="relative flex-shrink-0 shadow-2xl rounded-[36px] border-[7px] border-brand-dark dark:border-brand-muted/40 bg-brand-dark overflow-hidden w-[180px] h-[360px]">
+                    <div className="flex justify-center pt-2 pb-1 bg-brand-dark">
+                      <div className="w-12 h-3 rounded-full bg-black/60" />
+                    </div>
+                    <div className="relative flex flex-col items-center justify-center gap-3 px-3 pb-4 bg-gradient-to-b from-brand-accent via-earth-clay to-earth-clay/80"
+                      style={{ height: 'calc(100% - 28px)' }}>
+                      <div className="absolute top-0 right-0 w-24 h-24 rounded-full bg-white/[0.08] translate-x-8 -translate-y-8 pointer-events-none" />
+                      <div className="absolute bottom-0 left-0 w-16 h-16 rounded-full bg-white/[0.06] -translate-x-5 translate-y-5 pointer-events-none" />
+                      <div className="rounded-full overflow-hidden shadow-lg ring-2 ring-white/30 w-16 h-16 flex-shrink-0">
+                        <Image src="/panda.jpeg" alt="Red Panda" width={64} height={64} className="w-full h-full object-cover" />
+                      </div>
+                      <div className="w-full rounded-2xl p-3 bg-brand-light">
+                        <div className="transition-all duration-500" style={{ opacity: quoteFading ? 0 : 1 }}>
+                          <p className="text-[7px] italic leading-[1.5] text-center font-display text-brand-dark">
+                            &ldquo;{pandaQuotes[quoteIndex].text.length > 70 ? pandaQuotes[quoteIndex].text.slice(0, 68) + '…' : pandaQuotes[quoteIndex].text}&rdquo;
+                          </p>
+                          <p className="text-[6px] text-center mt-1 text-earth-stone">— Red Panda Philosopher</p>
+                        </div>
+                      </div>
+                      <div className="w-full space-y-1.5">
+                        <div className="w-full rounded-full py-1.5 text-center text-[7px] font-bold bg-brand-light text-brand-dark">I&apos;ll sit with this</div>
+                        <div className="w-full rounded-full py-1.5 text-center text-[7px] bg-white/20 text-brand-light">Ask another question</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="absolute top-8 right-4 w-6 h-6 rounded-full bg-brand-secondary/40 animate-breathe-slow" />
+                  <div className="absolute bottom-12 left-4 w-4 h-4 rounded-full bg-brand-accent/50 animate-breathe" />
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Remaining Apps Grid */}
           <motion.div
             className="grid md:grid-cols-2 lg:grid-cols-3 gap-5"
             initial="hidden"
@@ -536,37 +686,20 @@ export default function Home() {
             {apps.map((app, index) => (
               <motion.div
                 key={index}
-                className={`card-organic group relative overflow-hidden ${app.featured ? 'md:row-span-2' : ''}`}
+                className="card-organic group relative overflow-hidden"
                 variants={fadeUp}
                 transition={{ duration: 0.5 }}
               >
-                {/* Category badge */}
                 <div className="flex items-center gap-2 mb-5">
-                  <span className="px-3 py-1 text-xs tracking-wide bg-brand-secondary/15 text-earth-moss rounded-full">
-                    {app.category}
-                  </span>
-                  <span className="text-xs text-earth-stone/60 dark:text-brand-muted/60">
-                    Month {app.month}
-                  </span>
+                  <span className="px-3 py-1 text-xs tracking-wide bg-brand-secondary/15 text-earth-moss rounded-full">{app.category}</span>
+                  <span className="text-xs text-earth-stone/60 dark:text-brand-muted/60">Month {app.month}</span>
                 </div>
-
-                <h3 className="text-2xl font-display mb-3 text-brand-dark dark:text-brand-light">
-                  {app.name}
-                </h3>
-
-                <p className="text-earth-stone dark:text-brand-muted leading-relaxed mb-6">
-                  {app.description}
-                </p>
-
-                {/* Status indicator */}
+                <h3 className="text-2xl font-display mb-3 text-brand-dark dark:text-brand-light">{app.name}</h3>
+                <p className="text-earth-stone dark:text-brand-muted leading-relaxed mb-6">{app.description}</p>
                 <div className="flex items-center gap-2 mt-auto">
                   <span className="w-2 h-2 rounded-full bg-brand-accent animate-pulse" />
-                  <span className="text-xs text-earth-stone dark:text-brand-muted tracking-wide">
-                    Coming Soon
-                  </span>
+                  <span className="text-xs text-earth-stone dark:text-brand-muted tracking-wide">Coming Soon</span>
                 </div>
-
-                {/* Hover decoration */}
                 <div className="absolute -bottom-20 -right-20 w-40 h-40 rounded-full bg-brand-secondary/10 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
               </motion.div>
             ))}
@@ -586,7 +719,7 @@ export default function Home() {
                 <p className="text-sm text-brand-secondary tracking-[0.15em] uppercase mb-8 text-center">Launch Timeline</p>
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
                   {[
-                    { period: 'Month 3', label: 'App 1 launches', active: true },
+                    { period: 'Month 3', label: 'Panda Quotes — Live', active: true },
                     { period: 'Months 4-6', label: 'Apps 2-3 launch', active: false },
                     { period: 'Months 7-12', label: 'Apps 4-6 launch', active: false },
                   ].map((milestone, i) => (
